@@ -26,6 +26,54 @@ export const getProductById = async (id) => {
     }
 }
 
+export const getProducts = async () => {
+    try {
+        return await axios.get(`${url}/products`);
+    } catch (error) {
+        console.log('Error while calling getProducts API: ', error);
+    }
+}
+
+export const addToCartApi = async (cartData) => {
+    try {
+        return await axios.post(`${url}/cart/add`, cartData);
+    } catch (error) {
+        console.log('Error while calling addToCart API: ', error);
+    }
+}
+
+export const removeFromCartApi = async (cartData) => {
+    try {
+        return await axios.post(`${url}/cart/remove`, cartData);
+    } catch (error) {
+        console.log('Error while calling removeFromCart API: ', error);
+    }
+}
+
+export const getCartByUsername = async (username) => {
+    try {
+        return await axios.get(`${url}/cart/${username}`);
+    } catch (error) {
+        console.log('Error while calling getCart API: ', error);
+    }
+}
+
+export const updateCartItemQuantityApi = async (cartData) => {
+    try {
+        return await axios.post(`${url}/cart/update`, cartData);
+    } catch (error) {
+        console.log('Error while calling updateCart API: ', error);
+    }
+}
+
+export const clearCartApi = async (username) => {
+    try {
+        return await axios.post(`${url}/cart/clear`, { username });
+    } catch (error) {
+        console.log('Error while calling clearCart API: ', error);
+    }
+}
+
 export  const payUsingPaytm = async (data) => {
     try {
         let response = await axios.post(`${url}/payment`, data);

@@ -1,30 +1,32 @@
-// import mongoose from 'mongoose';
+import mongoose from 'mongoose';
 
-// const cartSchema = new mongoose.Schema({
-//     user: {
-//         username: String,
-//         // ref: 'user',
-//         // required: true 
-//     },
-//     cartItems: [
-//         {
-//             product: {
-//                 id: String,
-//                 // required: true,
-//                 // ref: 'Product'
-//             },
-//             quantity: {
-//                 type: Number,
-//                 default: 1
-//             },
-//             price: {
-//                 price: Number,
-//                 // required: true
-//             }
-//         }
-//     ]
-// });
+const cartSchema = new mongoose.Schema({
+    user: {
+        username: {
+            type: String,
+            required: true,
+            index: true
+        }
+    },
+    cartItems: [
+        {
+            product: {
+                id: {
+                    type: String,
+                    required: true
+                }
+            },
+            quantity: {
+                type: Number,
+                default: 1
+            },
+            price: {
+                price: Number
+            }
+        }
+    ]
+}, { timestamps: true });
 
-// let Cart = mongoose.model('Cart', cartSchema);
+const Cart = mongoose.model('Cart', cartSchema);
 
-// export default Cart;
+export default Cart;
