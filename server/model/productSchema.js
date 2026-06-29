@@ -1,21 +1,31 @@
-import mongoose from 'mongoose';
-import autoIncrement from 'mongoose-auto-increment';
+import mongoose from 'mongoose'
 
 const productSchema = new mongoose.Schema({
-    id: String,
-    url: String,
-    detailUrl: String,
-    title: Object,
-    price: Object,
-    quantity: Number,
-    description: String,
-    discount: String,
-    tagline: String
-});
+  id: {
+    type: String,
+    unique: true,
+    required: true
+  },
+  url: String,
+  detailUrl: String,
+  title: {
+    shortTitle: String,
+    longTitle: String
+  },
+  price: {
+    mrp: Number,
+    cost: Number,
+    discount: String
+  },
+  quantity: {
+    type: Number,
+    default: 1
+  },
+  description: String,
+  discount: String,
+  tagline: String
+}, { timestamps: true })
 
-autoIncrement.initialize(mongoose.connection);
-productSchema.plugin(autoIncrement.plugin, 'product');
+const Product = mongoose.model('product', productSchema)
 
-const products = mongoose.model('product', productSchema);
-
-export default products;
+export default Product

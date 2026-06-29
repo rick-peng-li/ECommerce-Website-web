@@ -4,22 +4,22 @@
 
 ## 项目简介
 
-本项目是一个功能完整的电子商务网站，采用前后端分离架构。前端使用 React 构建，后端使用 Express.js 提供 API 服务，数据存储采用 MongoDB。
+本项目是一个功能完整的电子商务网站，采用前后端分离架构。前端使用 React + Vite 构建，后端使用 Express.js 提供 API 服务，数据存储采用 MongoDB。
 
 ## 技术架构
 
 ### 前端技术栈
-- **React 18.1.0** - UI 框架
-- **Material UI 5.7.0** - UI 组件库
-- **Redux 4.2.0** - 状态管理
-- **React Router 6.3.0** - 路由管理
-- **Axios 0.27.2** - HTTP 请求
-- **React Multi Carousel** - 轮播组件
+- **Vite 5.2** - 构建工具
+- **React 18.3** - UI 框架
+- **Material UI 5.15** - UI 组件库
+- **Redux Toolkit 2.2** - 状态管理
+- **React Router 6.23** - 路由管理
+- **Axios 1.7** - HTTP 请求
+- **React Multi Carousel 2.8** - 轮播组件
 
 ### 后端技术栈
-- **Express.js** - Web 框架
-- **MongoDB + Mongoose** - 数据库
-- **JWT** - 用户认证
+- **Express.js 4.19** - Web 框架
+- **MongoDB + Mongoose 8.4** - 数据库
 - **Paytm SDK** - 支付集成
 
 ## 项目结构
@@ -27,76 +27,56 @@
 ```
 ECommerce-Website-web/
 ├── client/                    # 前端应用
-│   ├── public/              # 静态资源
-│   │   ├── index.html
-│   │   ├── favicon.ico
-│   │   ├── logo192.png
-│   │   ├── logo512.png
-│   │   ├── manifest.json
-│   │   └── robots.txt
-│   └── src/
-│       ├── Components/      # 页面组件
-│       │   ├── Cart/        # 购物车模块
-│       │   │   ├── Cart.jsx
-│       │   │   ├── CartItem.jsx
-│       │   │   ├── EmptyCart.jsx
-│       │   │   ├── GroupButton.jsx
-│       │   │   └── TotalView.jsx
-│       │   ├── Header/      # 头部导航模块
-│       │   │   ├── CustomButtons.jsx
-│       │   │   ├── Header.jsx
-│       │   │   ├── Profile.jsx
-│       │   │   └── Search.jsx
-│       │   ├── Home/        # 首页模块
-│       │   │   ├── Banner.jsx
-│       │   │   ├── MidSection.jsx
-│       │   │   ├── MidSlide.jsx
-│       │   │   ├── NarBar.jsx
-│       │   │   └── Slide.jsx
-│       │   ├── ItemDetails/ # 商品详情模块
-│       │   │   ├── ActionItem.jsx
-│       │   │   ├── DetailView.jsx
-│       │   │   └── ProductDetail.jsx
-│       │   ├── Login/       # 登录模块
-│       │   │   └── LoginDialog.jsx
-│       │   ├── Home.jsx
-│       │   ├── NotFound.jsx
-│       │   ├── Product.jsx
-│       │   └── default.js
-│       ├── constant/        # 常量数据
-│       │   └── data.js
-│       ├── context/         # React Context
-│       │   └── ContextProvider.jsx
-│       ├── reducers/        # Redux reducers
-│       │   └── reducer.js
-│       ├── redux/           # Redux 状态管理
-│       │   ├── actions/
-│       │   │   ├── cartActions.js
-│       │   │   └── productActions.js
-│       │   ├── constants/
-│       │   │   ├── cartConstants.js
-│       │   │   └── productConstant.js
-│       │   ├── reducers/
-│       │   │   ├── cartReducer.js
-│       │   │   └── productReducer.js
-│       │   └── store.js
-│       ├── service/         # API 服务
-│       │   └── api.js
-│       ├── templates/       # 模板提供者
-│       │   └── TemplateProvider.js
-│       ├── utils/          # 工具函数
-│       │   ├── paytm.js
-│       │   └── util.js
-│       ├── App.js
-│       ├── App.css
-│       ├── App.test.js
-│       ├── index.css
-│       ├── index.js
-│       ├── logo.svg
-│       ├── reportWebVitals.js
-│       └── setupTests.js
-│   ├── package.json
-│   └── package-lock.json
+│   ├── src/
+│   │   ├── components/       # 公共组件
+│   │   │   ├── Cart/         # 购物车组件
+│   │   │   │   ├── CartItem.jsx
+│   │   │   │   ├── EmptyCart.jsx
+│   │   │   │   └── TotalView.jsx
+│   │   │   ├── Header/       # 头部导航
+│   │   │   │   └── Header.jsx
+│   │   │   ├── Home/         # 首页组件
+│   │   │   │   ├── Banner.jsx
+│   │   │   │   ├── MidSection.jsx
+│   │   │   │   ├── MidSlide.jsx
+│   │   │   │   ├── NavBar.jsx
+│   │   │   │   └── Slide.jsx
+│   │   │   ├── Login/        # 登录组件
+│   │   │   │   └── LoginDialog.jsx
+│   │   │   ├── Product/      # 商品组件
+│   │   │   │   └── Product.jsx
+│   │   │   └── TemplateProvider.jsx
+│   │   ├── context/          # React Context
+│   │   │   └── ContextProvider.jsx
+│   │   ├── constants/        # 常量数据
+│   │   │   └── data.js
+│   │   ├── pages/           # 页面组件
+│   │   │   ├── Cart/         # 购物车页面
+│   │   │   │   └── Cart.jsx
+│   │   │   ├── Home/         # 首页
+│   │   │   │   └── Home.jsx
+│   │   │   ├── NotFound/     # 404页面
+│   │   │   │   └── NotFound.jsx
+│   │   │   └── ProductDetail/ # 商品详情页
+│   │   │       └── ProductDetail.jsx
+│   │   ├── router/           # 路由配置
+│   │   │   └── index.jsx
+│   │   ├── services/         # API 服务
+│   │   │   └── api.js
+│   │   ├── store/            # Redux 状态管理
+│   │   │   ├── slices/       # RTK Slices
+│   │   │   │   ├── cartSlice.js
+│   │   │   │   └── productSlice.js
+│   │   │   └── store.js
+│   │   ├── utils/           # 工具函数
+│   │   │   ├── paytm.js
+│   │   │   └── util.js
+│   │   ├── App.jsx          # 应用入口
+│   │   ├── main.jsx         # 渲染入口
+│   │   └── index.css        # 全局样式
+│   ├── index.html           # HTML 模板
+│   ├── vite.config.js       # Vite 配置
+│   └── package.json
 │
 ├── server/                   # 后端应用
 │   ├── constants/           # 常量数据
@@ -119,9 +99,9 @@ ECommerce-Website-web/
 │   │   └── package.json
 │   ├── default.js           # 默认数据初始化
 │   ├── index.js             # 服务入口
-│   ├── package.json
-│   └── package-lock.json
+│   └── package.json
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -129,26 +109,25 @@ ECommerce-Website-web/
 
 ### 1. 首页模块 (Home)
 - **Banner** - 顶部横幅轮播
-- **NarBar** - 分类导航栏
+- **NavBar** - 分类导航栏
 - **MidSlide** - 中间促销幻灯片
 - **MidSection** - 中间内容区
 - **Slide** - 商品展示滑动区
 
-### 2. 商品详情模块 (ItemDetails)
-- **DetailView** - 商品详情主视图
-- **ProductDetail** - 商品详细信息
-- **ActionItem** - 操作按钮组件
+### 2. 商品详情模块 (ProductDetail)
+- 商品详细信息展示
+- 价格和折扣信息
+- 添加购物车 / 立即购买
 
 ### 3. 购物车模块 (Cart)
-- **Cart** - 购物车主页面
-- **CartItem** - 购物车商品项
-- **EmptyCart** - 空购物车提示
-- **TotalView** - 金额汇总视图
-- **GroupButton** - 操作按钮组
+- 购物车商品管理
+- 数量调整
+- 金额汇总
+- 清空购物车
 
 ### 4. 用户模块 (Login)
-- **LoginDialog** - 登录对话框
 - 用户注册 / 登录功能
+- 登录对话框
 
 ### 5. 支付模块 (Payment)
 - Paytm 支付网关集成
@@ -159,8 +138,9 @@ ECommerce-Website-web/
 | 路径 | 页面 | 说明 |
 |------|------|------|
 | `/` | Home | 首页，展示商品列表 |
-| `/product/:id` | DetailView | 商品详情页 |
+| `/product/:id` | ProductDetail | 商品详情页 |
 | `/cart` | Cart | 购物车页面 |
+| `*` | NotFound | 404 页面 |
 
 ## API 接口设计
 
@@ -184,7 +164,9 @@ ECommerce-Website-web/
 |------|------|------|
 | POST | `/cart/add` | 添加商品到购物车 |
 | POST | `/cart/remove` | 从购物车移除商品 |
-| GET | `/cart` | 获取用户购物车 |
+| GET | `/cart/:username` | 获取用户购物车 |
+| POST | `/cart/update` | 更新购物车商品数量 |
+| POST | `/cart/clear` | 清空购物车 |
 
 ### 支付接口
 
@@ -250,7 +232,7 @@ ECommerce-Website-web/
 ## 启动方式
 
 ### 环境要求
-- Node.js >= 14
+- Node.js >= 18
 - MongoDB 数据库
 - npm 或 yarn
 
@@ -274,7 +256,7 @@ PAYTM_CUST_ID=your_customer_id
 ```bash
 cd server
 npm install
-npm start
+npm run dev
 ```
 
 后端服务将运行在 `http://localhost:8000`
@@ -284,7 +266,7 @@ npm start
 ```bash
 cd client
 npm install
-npm start
+npm run dev
 ```
 
 前端服务将运行在 `http://localhost:3000`
@@ -300,8 +282,9 @@ npm start
 ## 主要特性
 
 1. **响应式设计** - 支持移动端和桌面端
-2. **Redux 状态管理** - 统一的状态管理方案
+2. **Redux Toolkit** - 现代化的状态管理方案
 3. **Material UI** - 现代化的 Material Design 风格
 4. **模块化组件** - 清晰的组件划分
 5. **RESTful API** - 规范化的 API 设计
-6. **支付集成** - Paytm 支付网关集成
+6. **Vite** - 快速的构建工具
+7. **支付集成** - Paytm 支付网关集成

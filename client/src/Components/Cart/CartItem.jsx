@@ -1,68 +1,91 @@
+import { Box, styled, Typography, IconButton, Button, Checkbox } from '@mui/material'
+import DeleteIcon from '@mui/icons-material/Delete'
 
-import { Card, Box, Typography, Button, styled } from '@mui/material';
+const Component = styled(Box)({
+  padding: '20px',
+  backgroundColor: '#fff',
+  marginBottom: '10px',
+  display: 'flex',
+  gap: '16px',
+})
 
-import { addEllipsis } from '../../utils/util';
-import GroupButton from './GroupButton';
+const ProductImage = styled('img')({
+  width: '150px',
+  height: '150px',
+  objectFit: 'contain',
+})
 
-const Component = styled(Card)`
-    border-top: 1px solid #f0f0f0;
-    border-radius: 0px;
-    display: flex;
-`;
+const Details = styled(Box)({
+  flex: 1,
+})
 
-const LeftComponent = styled(Box)`
-    margin: 20px; 
-    display: flex;
-    flex-direction: column;
-`;
+const PriceContainer = styled(Box)({
+  display: 'flex',
+  alignItems: 'baseline',
+  gap: '8px',
+  marginTop: '8px',
+})
 
-const SmallText = styled(Typography)`
-    color: #878787;
-    font-size: 14px;
-    margin-top: 10px;
-`;
+const QuantityContainer = styled(Box)({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '12px',
+  marginTop: '16px',
+})
 
-const Cost = styled(Typography)`
-    font-size: 18px;
-    font-weight: 600;
-`;
+const QuantityButton = styled(Button)({
+  minWidth: '36px',
+  height: '36px',
+})
 
-const MRP = styled(Typography)`
-    color: #878787;
-`;
+const Quantity = styled(Typography)({
+  minWidth: '30px',
+  textAlign: 'center',
+  fontWeight: 600,
+})
 
-const Discount = styled(Typography)`
-    color: #388E3C;
-`;
+function CartItem({ item, removeItemFromCart, updateQuantity, isSelected, toggleSelect }) {
+  const handleDecrease = () => {
+    if (item.quantity > 1) {
+      updateQuantity({ id: item.id, quantity: item.quantity - 1 })
+    }
+  }
 
-const Remove = styled(Button)`
-    margin-top: 20px;
-    font-size: 16px;
-`;
+  const handleIncrease = () => {
+    updateQuantity({ id: item.id, quantity: item.quantity + 1 })
+  }
 
-const CartItem = ({ item, removeItemFromCart }) => {
-    const fassured = 'https://static-assets-web.flixcart.com/www/linchpin/fk-cp-zion/img/fa_62673a.png';
-
-    return (
-        <Component>
-            <LeftComponent>
-                <img src={item.url} style={{ height: 110, width: 110 }} />
-                <GroupButton />
-            </LeftComponent>
-            <Box style={{ margin: 20 }}>
-                <Typography>{addEllipsis(item.title.longTitle)}</Typography>
-                <SmallText>Seller:RetailNet
-                    <span><img src={fassured} style={{ width: 50, marginLeft: 10 }} /></span>
-                </SmallText>
-                <Typography style={{margin: '20px 0'}}>
-                    <Cost component="span">₹{item.price.cost}</Cost>&nbsp;&nbsp;&nbsp;
-                    <MRP component="span"><strike>₹{item.price.mrp}</strike></MRP>&nbsp;&nbsp;&nbsp;
-                    <Discount component="span">{item.price.discount} off</Discount>
-                </Typography>
-                <Remove onClick={() => removeItemFromCart(item.id)}>Remove</Remove>
-            </Box>
-        </Component>
-    )
+  return (
+    <Component>
+      <Checkbox 
+        checked={isSelected} 
+        onChange={() => toggleSelect(item.id)}
+        sx={{ alignSelf: 'center' }}
+      />
+      <ProductImage src={item.url} alt={item.title.longTitle} />
+      <Details>
+        <Typography variant="body1" sx={{ fontWeight: 500 }}>
+          {item.title.longTitle}
+        </Typography>
+        <PriceContainer>
+          <Typography variant="h6" sx={{ fontWeight: 600, color: '#2874F0' }}>
+            ₹{item.price.cost}
+          </Typography>
+          <Typography variant="body2" sx={{ color: '#878787', textDecoration: 'line-through' }}>
+            ₹{item.price.mrp}
+          </Typography>
+        </PriceContainer>
+        <QuantityContainer>
+          <QuantityButton variant="outlined" onClick={handleDecrease}>-</QuantityButton>
+          <Quantity>{item.quantity}</Quantity>
+          <QuantityButton variant="outlined" onClick={handleIncrease}>+</QuantityButton>
+        </QuantityContainer>
+      </Details>
+      <IconButton onClick={() => removeItemFromCart(item.id)}>
+        <DeleteIcon sx={{ color: '#878787' }} />
+      </IconButton>
+    </Component>
+  )
 }
 
-export default CartItem;
+export default CartItem

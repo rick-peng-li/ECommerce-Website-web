@@ -1,108 +1,121 @@
-import { useState } from 'react';
+import { useState } from 'react'
+import { Box, styled, TextField, IconButton, Badge } from '@mui/material'
+import SearchIcon from '@mui/icons-material/Search'
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
+import AccountCircleIcon from '@mui/icons-material/AccountCircle'
+import LoginDialogComponent from '../Login/LoginDialog.jsx'
+import { useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 
-import { AppBar, Toolbar, Box, Typography, IconButton, Drawer, List, styled } from '@mui/material';
-import { Menu } from '@mui/icons-material';
+const HeaderContainer = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: '8px 24px',
+  backgroundColor: '#2874F0',
+  color: '#fff',
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  right: 0,
+  zIndex: 100,
+  height: '54px',
+  [theme.breakpoints.down('sm')]: {
+    padding: '8px 12px',
+  },
+}))
 
-import { Link } from 'react-router-dom';
-
-//components
-import CustomButtons from './CustomButtons';
-import Search from './Search';
-
-const StyledHeader = styled(AppBar)`
-    background: #2874f0;
-    height: 55px;
-`;
-
-const Component = styled(Link)`
-    margin-left: 12%;
-    line-height: 0;
-    color: #FFFFFF;
-    text-decoration: none;
-`;
-
-const SubHeading = styled(Typography)`
-    font-size: 10px;
-    font-style: italic;
-`
-
-const PlusImage = styled('img')({
-    width: 10,
-    height: 10,
-    marginLeft: 4
+const Logo = styled('div')({
+  fontSize: '20px',
+  fontWeight: 700,
+  cursor: 'pointer',
 })
 
-const MenuButton = styled(IconButton)(({ theme }) => ({
+const SearchContainer = styled(Box)(({ theme }) => ({
+  flex: 1,
+  maxWidth: '500px',
+  margin: '0 24px',
+  [theme.breakpoints.down('sm')]: {
     display: 'none',
-    [theme.breakpoints.down('sm')]: {
-        display: 'block'
-    }
-}));
+  },
+}))
 
-const CustomButtonWrapper = styled('span')(({ theme }) => ({ 
-    margin: '0 5% 0 auto', 
-    [theme.breakpoints.down('sm')]: {
-        display: 'none'
-    }
-}));
+const SearchInput = styled(TextField)(({ theme }) => ({
+  backgroundColor: '#fff',
+  borderRadius: '2px',
+  '& .MuiOutlinedInput-root': {
+    borderRadius: '2px',
+    '& fieldset': {
+      border: 'none',
+    },
+  },
+  '& .MuiInputBase-input': {
+    padding: '8px 12px',
+  },
+}))
 
-const Header = () => {
-    const logoURL = 'https://static-assets-web.flixcart.com/www/linchpin/fk-cp-zion/img/flipkart-plus_8d85f4.png';
-    const subURL = 'https://static-assets-web.flixcart.com/www/linchpin/fk-cp-zion/img/plus_aef861.png';
+const ActionButtons = styled(Box)({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '24px',
+})
 
-    const [open, setOpen] = useState(false);
+const LoginButton = styled('div')({
+  fontWeight: 600,
+  cursor: 'pointer',
+})
 
-    const handleClose = () => {
-        setOpen(false);
-    }
+const CartButton = styled(IconButton)({
+  color: '#fff',
+})
 
-    const handleOpen = () => {
-        setOpen(true);
-    }
+const ProfileButton = styled(IconButton)({
+  color: '#fff',
+})
 
-    const list = () => (
-        <Box style={{ width: 250 }} onClick={handleClose}>
-            <List>
-                <listItem button>
-                    <CustomButtons />
-                </listItem>
-            </List>
-        </Box>
-    );
+function Header() {
+  const [openLogin, setOpenLogin] = useState(false)
+  const { cartItems } = useSelector((state) => state.cart)
+  const navigate = useNavigate()
 
+  const handleCartClick = () => {
+    navigate('/cart')
+  }
 
-    return (
-        <StyledHeader position="fixed">
-            <Toolbar style={{ minHeight: 55 }}>
-                <MenuButton
-                    color="inherit"
-                    onClick={handleOpen}
-                >
-                    <Menu />
-                </MenuButton>
+  const handleProfileClick = () => {
+    navigate('/profile')
+  }
 
-                <Drawer open={open} onClose={handleClose}>
-                    {list()}
-                </Drawer>
-
-                <Component to='/'>
-                    <img src={logoURL} style={{ width: 75 }} />
-                    <Box component="span" style={{ display: 'flex' }}>
-                        <SubHeading>Explore&nbsp;
-                            <Box component="span" style={{color:'#FFE500'}}>
-                                Plus
-                            </Box>
-                        </SubHeading>
-                        <PlusImage src={subURL} />
-                    </Box>
-                </Component>
-                <Search />
-                <CustomButtonWrapper>
-                    <CustomButtons />
-                </CustomButtonWrapper>
-            </Toolbar>
-        </StyledHeader>
-    )
+  return (
+    <HeaderContainer>
+      <Logo onClick={() => navigate('/')}>ECommerce</Logo>
+      <SearchContainer>
+        <SearchInput
+          placeholder="Search for products, brands and more"
+          fullWidth
+          InputProps={{
+            endAdornment: (
+              <IconButton>
+                <SearchIcon sx={{ color: '#2874F0' }} />
+              </IconButton>
+            ),
+          }}
+        />
+      </SearchContainer>
+      <ActionButtons>
+        <LoginButton onClick={() => setOpenLogin(true)}>Login</LoginButton>
+        <ProfileButton onClick={handleProfileClick}>
+          <AccountCircleIcon />
+        </ProfileButton>
+        <CartButton onClick={handleCartClick}>
+          <Badge badgeContent={cartItems.length} color="secondary">
+            <ShoppingCartIcon />
+          </Badge>
+        </CartButton>
+      </ActionButtons>
+      <LoginDialogComponent open={openLogin} onClose={() => setOpenLogin(false)} />
+    </HeaderContainer>
+  )
 }
 
-export default Header;
+export default Header

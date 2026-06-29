@@ -1,88 +1,62 @@
-import { useState, useEffect } from 'react';
+import { Box, styled, Typography } from '@mui/material'
 
-import { Box, Typography, styled } from '@mui/material';
+const Component = styled(Box)({
+  backgroundColor: '#fff',
+  padding: '16px',
+  position: 'sticky',
+  top: '70px',
+})
 
-const Header = styled(Box)`
-    padding: 15px 24px;
-    background: #fff;
-    borderBottom: 1px solid #f0f0f0;
-`;
+const Row = styled(Box)({
+  display: 'flex',
+  justifyContent: 'space-between',
+  padding: '8px 0',
+})
 
-const Heading = styled(Typography)`
-    color: #878787;
-`;
+const TotalRow = styled(Row)({
+  fontWeight: 600,
+  fontSize: '18px',
+  paddingTop: '16px',
+  borderTop: '1px dashed #e0e0e0',
+  marginTop: '16px',
+})
 
-const Container = styled(Box)`
-    padding: 15px 24px;
-    background: #fff;
-    & > p {
-        margin-bottom: 20px;
-        font-size: 14px;
-    }
-`;
+const DiscountText = styled(Typography)({
+  color: '#388E3C',
+  fontSize: '14px',
+})
 
-const Price = styled(Typography)`
-    float: right;
-`;
+function TotalView({ cartItems }) {
+  const totalMRP = cartItems.reduce((sum, item) => sum + item.price.mrp * item.quantity, 0)
+  const totalCost = cartItems.reduce((sum, item) => sum + item.price.cost * item.quantity, 0)
+  const totalDiscount = totalMRP - totalCost
 
-const TotalAmount = styled(Typography)`
-    font-size: 18px;
-    font-weight: 600;
-    border-top: 1px dashed #e0e0e0;
-    padding: 20px 0;
-    border-bottom: 1px dashed #e0e0e0;
-`;
-
-const Discount = styled(Typography)`
-    font-size: 16px; 
-    color: green;
-`
-
-// component: {
-//     // width: '30%'
-// },
-
-
-const TotalView = ({ cartItems }) => {
-    const [price, setPrice] = useState(0);
-    const [discount, setDiscount] = useState(0)
-
-    useEffect(() => {
-        totalAmount();
-    }, [cartItems]);
-    
-    const totalAmount = () => {
-        let price = 0, discount = 0;
-        cartItems.map(item => {
-            price += item.price.mrp
-            discount += (item.price.mrp - item.price.cost) 
-        })
-        setPrice(price);
-        setDiscount(discount);
-    }
-
-    return (
-        <Box>  {/* className={classes.component}> */}
-            <Header>
-                <Heading>PRICE DETAILS</Heading>
-            </Header>
-            <Container>
-                <Typography>Price ({cartItems?.length} item)
-                    <Price component="span">₹{price}</Price>
-                </Typography>
-                <Typography>Discount
-                    <Price component="span">-₹{discount}</Price>
-                </Typography>
-                <Typography>Delivery Charges
-                    <Price component="span">₹40</Price>
-                </Typography>
-                <TotalAmount>Total Amount
-                    <Price>₹{price - discount + 40}</Price>
-                </TotalAmount>
-                <Discount>You will save ₹{discount - 40} on this order</Discount>
-            </Container>
-        </Box>
-    )
+  return (
+    <Component>
+      <Typography variant="h6" sx={{ fontWeight: 600, marginBottom: '16px' }}>
+        PRICE DETAILS
+      </Typography>
+      <Row>
+        <Typography variant="body1">Price ({cartItems.length} items)</Typography>
+        <Typography variant="body1">₹{totalMRP}</Typography>
+      </Row>
+      <Row>
+        <Typography variant="body1">Discount</Typography>
+        <DiscountText>-₹{totalDiscount}</DiscountText>
+      </Row>
+      <Row>
+        <Typography variant="body1">Delivery Charges</Typography>
+        <DiscountText>Free</DiscountText>
+      </Row>
+      <TotalRow>
+        <Typography>Total Amount</Typography>
+        <Typography sx={{ color: '#2874F0' }}>₹{totalCost}</Typography>
+      </TotalRow>
+      <DiscountText sx={{ marginTop: '8px' }}>
+        You will save ₹{totalDiscount} on this order
+      </DiscountText>
+    </Component>
+  )
 }
 
-export default TotalView;
+export default TotalView

@@ -1,44 +1,41 @@
-import {  Grid, styled } from '@mui/material';
+import { Box, styled, Grid } from '@mui/material'
 
-const ImageURL = [
-    'https://rukminim1.flixcart.com/flap/960/960/image/2f30db9425df5cec.jpg?q=50',
-    'https://rukminim1.flixcart.com/flap/960/960/image/084789479074d2b2.jpg',
-    'https://rukminim1.flixcart.com/flap/960/960/image/1ce0c4c1fb501b45.jpg?q=50'
-];
+const Component = styled(Box)(({ theme }) => ({
+  marginTop: '10px',
+  [theme.breakpoints.down('sm')]: {
+    marginTop: '5px',
+  },
+}))
 
-const Wrapper = styled(Grid)`
-    display: flex;
-    margin-top: 20px;
-    justify-content: space-between;
-`;
+const SectionImage = styled('img')({
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+})
 
-const Image = styled('img')(({ theme }) => ({ 
-    display: 'flex',
-    marginTop: 20,
-    justifyContent: 'space-between',
-    width: '100%',
-    [theme.breakpoints.down('md')]: {
-        objectFit: 'cover',
-        height: 120
-    }
-}));
-
-const MidSection = () => {
-    const url = 'https://rukminim1.flixcart.com/flap/3006/433/image/4789bc3aefd54494.jpg?q=50';
-    return (
-        <>
-            <Wrapper lg={12} sm={12} md={12} xs={12} container>
-                {
-                    ImageURL.map(image => (
-                        <Grid item lg={4} md={4} sm={12} xs={12}>
-                            <img src={image} style={{ width: '100%' }} />
-                        </Grid>
-                    ))
-                }
-            </Wrapper>
-            <Image src={url} />
-        </>
-    )
+function MidSection() {
+  return (
+    <Component>
+      <Grid container spacing={2}>
+        <Grid item lg={2} md={2} sm={12} xs={12}>
+          <Box sx={{ backgroundColor: '#fff', padding: '12px' }}>
+            <SectionImage
+              src="https://rukminim1.flixcart.com/flap/464/728/image/6220c1b6d15f558c.jpg?q=50"
+              alt="Left Banner"
+            />
+          </Box>
+        </Grid>
+        <Grid item lg={10} md={10} sm={12} xs={12}>
+          <Box sx={{ backgroundColor: '#fff', padding: '12px' }}>
+            <SectionImage
+              src="https://rukminim1.flixcart.com/flap/1680/728/image/9878195199b390d7.jpg?q=50"
+              alt="Right Banner"
+            />
+          </Box>
+        </Grid>
+      </Grid>
+    </Component>
+  )
 }
 
-export default MidSection;
+export default MidSection

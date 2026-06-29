@@ -1,16 +1,23 @@
-import { createContext, useState } from 'react';
+import { createContext, useContext, useState } from 'react'
 
-export const LoginContext = createContext(null);
+const Context = createContext()
 
-const ContextProvider = ({children}) => {
+export function ContextProvider({ children }) {
+  const [user, setUser] = useState(null)
+  const [cartCount, setCartCount] = useState(0)
 
-    const [ account, setAccount ] = useState('');
-    
-    return (
-        <LoginContext.Provider value={{ account, setAccount }}>
-            {children}
-        </LoginContext.Provider>
-    )
+  const value = {
+    user,
+    setUser,
+    cartCount,
+    setCartCount,
+  }
+
+  return <Context.Provider value={value}>{children}</Context.Provider>
 }
 
-export default ContextProvider;
+export function useGlobalContext() {
+  return useContext(Context)
+}
+
+export default ContextProvider
